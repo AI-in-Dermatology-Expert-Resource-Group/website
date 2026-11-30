@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../site';
+---
+<Base title="About" description={`About the ${SITE.name}.`}>
+  <section class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1>{SITE.name}</h1>
+    <p class="lede">We are a group of dermatologists and researchers who want clinicians to understand AI well enough to use it safely and question it well.</p>
+  </section>
+  <section class="wrap prose">
+    <h2>What this site is for</h2>
+    <ul>
+      <li>Plain-language explanations of machine learning for clinicians and trainees.</li>
+      <li>Balanced summaries of where AI is being used in dermatology, with links to the evidence.</li>
+      <li>Practical tools for judging AI studies and products.</li>
+    </ul>
+
+    <h2>How content is reviewed</h2>
+    <p>
+      New pages are marked <strong>Draft</strong> until a group member has checked them against the cited sources.
+      Reviewed pages list who reviewed them and when they were last updated.
+    </p>
+
+    <h2>Members</h2>
+    <p class="muted">Member list coming soon.</p>
+
+    <h2>Contribute</h2>
+    <p>
+      Group members can suggest or edit pages through the <a href={url('/admin/')}>content editor</a>
+      (it needs a GitHub account with access to the group's repository).
+    </p>
+    {SITE.contactEmail && <p>Contact us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>}
+
+    <h2>Disclaimer</h2>
+    <p>
+      This site is for education only. It is not medical advice, and mentioning a product or study is not an endorsement.
+    </p>
+  </section>
+</Base>

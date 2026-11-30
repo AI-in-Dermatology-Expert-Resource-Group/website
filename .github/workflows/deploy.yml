@@ -1,0 +1,55 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      # With a custom domain (public/CNAME present) the site lives at the root.
+      # Otherwise it lives at https://<org>.github.io/<repo>/.
+      - name: Build
+        run: |
+          if [ -f public/CNAME ]; then
+            export SITE_URL="https://$(cat public/CNAME)" BASE_PATH="/"
+          else
+            export SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io" BASE_PATH="/${GITHUB_REPOSITORY#*/}"
+          fi
+          npm run build
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

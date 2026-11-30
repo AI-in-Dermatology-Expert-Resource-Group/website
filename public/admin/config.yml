@@ -1,0 +1,39 @@
+# Content editor configuration (Sveltia CMS, compatible with Decap/Netlify CMS config).
+# Editors sign in with GitHub. Anyone with write access to the repo can publish;
+# changes are committed straight to the main branch and deploy automatically.
+backend:
+  name: github
+  repo: AI-in-Dermatology-Expert-Resource-Group/website
+  branch: main
+  # To enable a "Sign in with GitHub" button instead of pasting a token,
+  # deploy an OAuth helper and set its URL here. See CONTRIBUTING.md.
+  # base_url: https://your-oauth-worker.example.workers.dev
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - &article
+    name: learn
+    label: AI & ML basics
+    label_singular: Basics page
+    folder: src/content/learn
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    sortable_fields: [order, title, updated]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description, widget: text, hint: 'One or two sentences shown in lists and search results.' }
+      - { name: order, label: Order in section, widget: number, value_type: int, default: 100, hint: 'Lower numbers appear first.' }
+      - { name: updated, label: Last updated, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: status, label: Review status, widget: select, options: [draft, reviewed], default: draft }
+      - { name: reviewedBy, label: Reviewed by, widget: list, required: false, default: [] }
+      - { name: tags, label: Tags, widget: list, required: false, default: [] }
+      - { name: body, label: Body, widget: markdown }
+  - <<: *article
+    name: applications
+    label: Applications in dermatology
+    label_singular: Application page
+    folder: src/content/applications

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { GLOSSARY } from '../data/glossary';
+
+const terms = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term));
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<Base title="Glossary" description="Plain-language definitions of AI and machine learning terms used in dermatology research.">
+  <section class="wrap page-head">
+    <p class="eyebrow">Reference</p>
+    <h1>Glossary</h1>
+    <p class="lede">Short definitions for terms you will meet in AI papers and product claims.</p>
+  </section>
+  <section class="wrap">
+    <dl class="glossary">
+      {terms.map((t) => (
+        <div id={slug(t.term)}>
+          <dt>{t.term}</dt>
+          <dd>{t.definition}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Base>

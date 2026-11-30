@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, url } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.tagline } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.short}` : SITE.name;
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url('/')}>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>{SITE.name}</span>
+        </a>
+        <details class="nav-toggle">
+          <summary aria-label="Menu">Menu</summary>
+          <nav aria-label="Main">
+            <ul>
+              {NAV.map((item) => (
+                <li><a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>{SITE.name}</strong>. {SITE.tagline}</p>
+        <p class="disclaimer">
+          This site is for education only. It is not medical advice and does not endorse any product.
+          Talk to a qualified clinician about any skin concern.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

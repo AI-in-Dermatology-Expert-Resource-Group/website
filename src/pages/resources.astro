@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { RESOURCES } from '../data/resources';
+---
+<Base title="Resources" description="Courses, landmark papers, datasets and reporting standards for AI in dermatology.">
+  <section class="wrap page-head">
+    <p class="eyebrow">Further reading</p>
+    <h1>Resources</h1>
+    <p class="lede">Hand-picked links for going deeper. Links go to the original source.</p>
+  </section>
+  <section class="wrap">
+    {RESOURCES.map((group) => (
+      <section class="resource-group">
+        <h2>{group.heading}</h2>
+        <p class="muted">{group.intro}</p>
+        <ul class="resource-list">
+          {group.items.map((r) => (
+            <li>
+              <a href={r.href} rel="noopener">{r.title}</a>
+              <p>{r.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</Base>

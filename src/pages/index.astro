@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { SITE, url } from '../site';
+import { getSorted, toListItem } from '../lib/sections';
+
+const learn = (await getSorted('learn')).slice(0, 3).map((e) => toListItem('learn', e));
+const apps = (await getSorted('applications')).slice(0, 3).map((e) => toListItem('applications', e));
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Education resource</p>
+      <h1>Understand the AI that is coming to dermatology.</h1>
+      <p class="lede">{SITE.tagline} Written for dermatologists, trainees and anyone curious about how these tools work and how to judge them.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={url('/learn/')}>Start with the basics</a>
+        <a class="btn" href={url('/applications/')}>See applications</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap tracks">
+    <div class="track">
+      <h2>AI &amp; ML basics</h2>
+      <p>What machine learning is, how image models learn, and how to read the numbers in an AI paper.</p>
+      <ArticleList items={learn} numbered />
+      <a class="more" href={url('/learn/')}>All basics pages →</a>
+    </div>
+    <div class="track">
+      <h2>Applications in dermatology</h2>
+      <p>Skin cancer detection, triage, dermatopathology, language models, and where each one stands.</p>
+      <ArticleList items={apps} />
+      <a class="more" href={url('/applications/')}>All application pages →</a>
+    </div>
+  </section>
+
+  <section class="wrap quick-links">
+    <a href={url('/resources/')}><strong>Resources</strong><span>Courses, key papers, datasets and reporting checklists.</span></a>
+    <a href={url('/glossary/')}><strong>Glossary</strong><span>Short definitions for the terms you will meet in AI papers.</span></a>
+    <a href={url('/about/')}><strong>About the group</strong><span>Who we are and how to contribute.</span></a>
+  </section>
+</Base>

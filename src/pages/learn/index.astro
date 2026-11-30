@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getSorted, toListItem } from '../../lib/sections';
+
+const items = (await getSorted('learn')).map((e) => toListItem('learn', e));
+---
+<Base title="AI & ML basics" description="Core ideas in artificial intelligence and machine learning, explained for clinicians and trainees.">
+  <section class="wrap page-head">
+    <p class="eyebrow">Learning path</p>
+    <h1>AI &amp; ML basics</h1>
+    <p class="lede">
+      The ideas you need to read an AI paper or judge an AI tool. No programming or maths background needed.
+      The pages build on each other, so start at the top if the field is new to you.
+    </p>
+  </section>
+  <section class="wrap">
+    <ArticleList items={items} numbered />
+  </section>
+</Base>

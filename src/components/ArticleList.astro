@@ -1,0 +1,19 @@
+---
+import { url } from '../site';
+
+interface Props {
+  items: { href: string; title: string; description: string; status: 'draft' | 'reviewed' }[];
+  numbered?: boolean;
+}
+const { items, numbered = false } = Astro.props;
+---
+<ol class:list={['article-list', { numbered }]}>
+  {items.map((item) => (
+    <li>
+      <a href={url(item.href)}>
+        <h3>{item.title}{item.status === 'draft' && <span class="pill">Draft</span>}</h3>
+        <p>{item.description}</p>
+      </a>
+    </li>
+  ))}
+</ol>

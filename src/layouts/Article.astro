@@ -1,0 +1,46 @@
+---
+import Base from './Base.astro';
+import { url } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: Date;
+  tags: string[];
+  status: 'draft' | 'reviewed';
+  reviewedBy: string[];
+  section: { href: string; label: string };
+  prev?: { href: string; title: string };
+  next?: { href: string; title: string };
+}
+const { title, description, updated, tags, status, reviewedBy, section, prev, next } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base title={title} description={description}>
+  <article class="wrap article">
+    <p class="crumb"><a href={url(section.href)}>{section.label}</a></p>
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+    <p class="meta">
+      Updated {fmt.format(updated)}
+      {reviewedBy.length > 0 && <> · Reviewed by {reviewedBy.join(', ')}</>}
+    </p>
+    {status === 'draft' && (
+      <aside class="draft-note" role="note">
+        <strong>Draft.</strong> The group has not reviewed this page yet, so check it against the cited sources.
+      </aside>
+    )}
+    <div class="prose">
+      <slot />
+    </div>
+    {tags.length > 0 && (
+      <ul class="tags" aria-label="Topics">{tags.map((t) => <li>{t}</li>)}</ul>
+    )}
+    {(prev || next) && (
+      <nav class="pager" aria-label="More in this section">
+        {prev ? <a class="pager-prev" href={url(prev.href)}><span>Previous</span>{prev.title}</a> : <span />}
+        {next && <a class="pager-next" href={url(next.href)}><span>Next</span>{next.title}</a>}
+      </nav>
+    )}
+  </article>
+</Base>

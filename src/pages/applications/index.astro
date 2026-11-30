@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getSorted, toListItem } from '../../lib/sections';
+
+const items = (await getSorted('applications')).map((e) => toListItem('applications', e));
+---
+<Base title="Applications in dermatology" description="Where AI is being studied and used in dermatology, and what the evidence shows.">
+  <section class="wrap page-head">
+    <p class="eyebrow">In practice</p>
+    <h1>Applications in dermatology</h1>
+    <p class="lede">
+      Where AI is being studied and used in dermatology, what the evidence shows, and where it still falls short.
+      Each page links to its key papers.
+    </p>
+  </section>
+  <section class="wrap">
+    <ArticleList items={items} />
+  </section>
+</Base>
