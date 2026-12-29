@@ -36,7 +36,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how group members can add and edit co
 The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
 
 - **One-time setup:** in the repo go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-- **Custom domain:** add a file `public/CNAME` containing only the domain (for example `aiderm.org`),
+- **Custom domain:** add a file `public/CNAME` containing only the domain (currently `aiderg.org`),
   set the same domain under **Settings → Pages → Custom domain**, and point DNS at GitHub Pages
   ([instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)).
   The build switches from the `/website/` sub-path to the domain root automatically when `public/CNAME` exists.
