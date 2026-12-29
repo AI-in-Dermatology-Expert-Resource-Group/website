@@ -1,7 +1,7 @@
 # AI in Dermatology Expert Resource Group: website
 
 Educational site on machine learning and its applications in dermatology.
-Built with [Astro](https://astro.build) and deployed to Cloudflare Pages automatically on every push to `main`.
+Built with [Astro](https://astro.build) and deployed to Cloudflare automatically on every push to `main`.
 
 ## Run it locally
 
@@ -33,19 +33,18 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how group members can add and edit co
 
 ## Hosting and custom domain
 
-The site is hosted on **Cloudflare Pages** at https://aiderg.org. Cloudflare builds and publishes it on
-every push to `main`, and builds a preview copy for every other branch and pull request.
+The site is hosted on **Cloudflare Workers** (static assets) at https://aiderg.org, in a Worker named
+`website`. Cloudflare builds and publishes it on every push to `main`.
 
-Cloudflare Pages project settings:
+Cloudflare build settings:
 
 | Setting | Value |
 | --- | --- |
-| Production branch | `main` |
-| Framework preset | Astro |
+| Git repository / branch | `AI-in-Dermatology-Expert-Resource-Group/website`, `main` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` (reads `wrangler.jsonc`, uploads `dist/`) |
 | Node version | read from `.node-version` |
-| Custom domains | `aiderg.org`, `www.aiderg.org` |
+| Custom domains | `aiderg.org`, `www.aiderg.org` (Worker → Settings → Domains & Routes) |
 
 The GitHub workflow in `.github/workflows/check.yml` only checks that the site still builds; it does not deploy.
 The site address used for the sitemap and links lives in `astro.config.mjs`.
