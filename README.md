@@ -1,7 +1,7 @@
 # AI in Dermatology Expert Resource Group: website
 
 Educational site on machine learning and its applications in dermatology.
-Built with [Astro](https://astro.build) and deployed to GitHub Pages automatically on every push to `main`.
+Built with [Astro](https://astro.build) and deployed to Cloudflare Pages automatically on every push to `main`.
 
 ## Run it locally
 
@@ -33,10 +33,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how group members can add and edit co
 
 ## Hosting and custom domain
 
-The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
+The site is hosted on **Cloudflare Pages** at https://aiderg.org. Cloudflare builds and publishes it on
+every push to `main`, and builds a preview copy for every other branch and pull request.
 
-- **One-time setup:** in the repo go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-- **Custom domain:** add a file `public/CNAME` containing only the domain (currently `aiderg.org`),
-  set the same domain under **Settings → Pages → Custom domain**, and point DNS at GitHub Pages
-  ([instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)).
-  The build switches from the `/website/` sub-path to the domain root automatically when `public/CNAME` exists.
+Cloudflare Pages project settings:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | read from `.node-version` |
+| Custom domains | `aiderg.org`, `www.aiderg.org` |
+
+The GitHub workflow in `.github/workflows/check.yml` only checks that the site still builds; it does not deploy.
+The site address used for the sitemap and links lives in `astro.config.mjs`.
