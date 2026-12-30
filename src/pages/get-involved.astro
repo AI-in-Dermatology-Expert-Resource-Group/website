@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  page="involved"
+  title="Get involved"
+  description="Research opportunities and healthcare hackathons."
+  styles={["/styles/library.css"]}
+  scripts={["/scripts/events.js"]}
+>
+<div class="wrap library">
+  <div class="title-block together">
+    <div><p class="kicker">Community</p>
+      <h1>Get <i>involved</i></h1>
+      <p>Meet collaborators, bring a question from your practice, or join a team working on healthcare AI.</p>
+      <a class="text-link" href="#hackathons">Upcoming hackathons <svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24"><path d="M12 3V21M5 14l7 7 7-7"/></svg></a>
+    </div>
+    <img src="/assets/community.webp" width="1536" height="1024" alt="Three overlapping portraits">
+  </div>
+  <section class="opportunities">
+    <h2>Research opportunities</h2>
+    <div><p>The ERG has no open project listings right now. Preparing a study? Explore the datasets and their access requirements.</p>
+    <a href="/datasets/" class="text-link">Compare datasets <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a></div>
+  </section>
+  <section id="hackathons">
+    <h2>Healthcare hackathons</h2>
+    <p>Selected events in the next 365 days. Check eligibility and deadlines with each organizer.</p>
+    <ul>
+        <li data-start="2027-02-20" data-end="2027-02-21">
+          <span>Feb 20–21, 2027</span>
+          <div><a href="https://medhack.samrambhakmithra.in/index.html">MedHack 2027<svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+            <p>Thiruvananthapuram, India · Healthcare technology · Submissions closed</p></div>
+        </li>
+        <li data-start="2027-02-27" data-end="2027-02-28">
+          <span>Feb 27–28, 2027</span>
+          <div><a href="https://www.hackrare.org/the-hackathon">HackRare<svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+            <p>Cambridge, Massachusetts · Rare diseases</p></div>
+        </li>
+        <li data-start="2027-03-05" data-end="2027-03-07">
+          <span>Mar 5–7, 2027</span>
+          <div><a href="https://luma.com/34511of9">Longevity AI Hackathon<svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+            <p>Utrecht, Netherlands · AI and aging research</p></div>
+        </li>
+        <li data-start="2027-04-16" data-end="2027-04-17">
+          <span>Apr 16–17, 2027</span>
+          <div><a href="https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/">Harvard HSIL Hackathon<svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+            <p>In person at local hubs worldwide · AI for health systems</p></div>
+        </li>
+      </ul>
+    <p id="no-events" hidden>No events are listed for the coming year.</p>
+  </section>
+</div>
+</Base>

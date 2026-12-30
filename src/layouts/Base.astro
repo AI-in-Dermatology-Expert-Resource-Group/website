@@ -1,61 +1,91 @@
 ---
-import '../styles/global.css';
-import { SITE, NAV, url } from '../site';
+import Mark from '../components/Mark.astro';
+import { SITE, NAV, REFERENCE } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
+  page?: string;
+  styles?: string[];
+  scripts?: string[];
 }
-const { title, description = SITE.tagline } = Astro.props;
+const { title, description = SITE.tagline, page = 'reference',
+  styles = ['/styles/reference.css'], scripts = [] } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.short}` : SITE.name;
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const isActive = (href: string) => path === href || path.startsWith(href);
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => path === href ? 'page' :
+  href !== '/' && path.startsWith(href) ? 'location' : undefined;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf8f2" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/news.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm.woff2" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    {styles.map(href => <link rel="stylesheet" href={href} />)}
+    <script is:inline defer src="/scripts/storage.js"></script>
+    <script is:inline defer src="/scripts/site.js"></script>
+    {scripts.map(src => <script is:inline defer src={src}></script>)}
   </head>
-  <body>
+  <body data-page={page} id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href={url('/')}>
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>{SITE.name}</span>
+    <header class="mast">
+      <div class="wrap mast-grid">
+        <a class="brand" href="/"><Mark />{SITE.short}</a>
+        <nav id="navigation" aria-label="Main">
+          {NAV.map(({href, label}) => <a href={href} aria-current={current(href)}>{label}</a>)}
+        </nav>
+        <a class="join" href="/get-involved/" aria-current={current('/get-involved/')}>
+          Get involved <svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg>
         </a>
-        <details class="nav-toggle">
-          <summary aria-label="Menu">Menu</summary>
-          <nav aria-label="Main">
-            <ul>
-              {NAV.map((item) => (
-                <li><a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-        </details>
+        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </header>
-
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <p><strong>{SITE.name}</strong>. {SITE.tagline}</p>
-        <p class="disclaimer">
-          This site is for education only. It is not medical advice and does not endorse any product.
-          Talk to a qualified clinician about any skin concern.
-        </p>
+    <footer class="base">
+      <div class="wrap">
+        <div class="base-main">
+          <div>
+            <a class="brand" href="/"><Mark />{SITE.short}</a>
+            <p>American Academy of Dermatology<br />Artificial Intelligence Expert Resource Group</p>
+          </div>
+          <div class="base-links">
+            <nav aria-label="Footer">
+              {NAV.map(({href, label}) => <a href={href}>{label}</a>)}
+              <a href="/get-involved/">Get involved</a>
+            </nav>
+            <nav aria-label="Reference">
+              {REFERENCE.map(({href, label}) => <a href={href}>{label}</a>)}
+            </nav>
+          </div>
+        </div>
+        <div class="base-sub">
+          <span>For education and research. Illustrations are conceptual.</span>
+          <button id="manage-data" aria-haspopup="dialog" hidden>Browser data</button>
+          <a href="#top">Back to top <svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
+        </div>
       </div>
     </footer>
+    <dialog id="browser-data" aria-labelledby="data-title" aria-describedby="data-details">
+      <h2 id="data-title">Browser data</h2>
+      <p id="data-details">Your learning progress, paper bookmarks and tour preference stay in this browser. Anyone using this browser can see them. Your last topic stays in this tab.</p>
+      <p>Clearing this data removes these saved items and resets this tab. This cannot be undone.</p>
+      <p role="status"></p>
+      <div class="data-actions">
+        <button id="keep-data" autofocus>Cancel</button>
+        <button id="clear-data" class="primary">Clear saved data</button>
+      </div>
+    </dialog>
   </body>
 </html>

@@ -1,7 +1,6 @@
 name: Build check
 
-# Cloudflare Pages builds and publishes the site itself.
-# This only checks that every push and pull request still builds.
+# Cloudflare Workers publishes from main. This workflow only checks the proposed build.
 on:
   push:
     branches: [main]
@@ -19,5 +18,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
+      - run: npm test
+      - run: npm audit --audit-level=high

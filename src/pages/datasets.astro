@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  page="datasets"
+  title="Datasets"
+  description="Explore and compare dermatology imaging datasets."
+  styles={["/styles/library.css", "/styles/datasets.css"]}
+  scripts={["/data.js", "/previews.js", "/app.js", "/scripts/datasets.js"]}
+>
+<div class="wrap library">
+  <div class="title-block compact">
+    <div><p class="kicker">Research library</p><h1>Datasets</h1></div>
+    <p>Compare skin imaging collections by modality, research use, and size. Open any dataset for labels, limitations, and access terms.</p>
+  </div>
+  <section id="catalog"><div class="sectionhead"><div><h2>Browse collections</h2></div><button id="method">Selection &amp; review</button></div>
+<div class="tools"><label class="search"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24"><path d="M16 16l5 5"/><circle cx="10" cy="10" r="7.5"/></svg><input id="q" type="search" aria-label="Search datasets" placeholder="Search datasets"></label><label class="select"><select id="modality" aria-label="Filter by modality"><option value="">All modalities</option></select></label></div><div class="viewbar"><div class="modes" role="group" aria-label="Dataset view"><button data-view="list" aria-pressed="true">Index</button><button data-view="table" aria-pressed="false">Compare</button><button data-view="size" aria-pressed="false">Image counts</button></div><label class="order">Sort by <span class="select"><select id="order"><option value="curated">Editorial order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="desc" selected>Most images</option><option value="asc">Fewest images</option><option value="newest">Publication year · newest</option><option value="oldest">Publication year · oldest</option></select></span></label></div><div class="listmeta"><span id="count" aria-live="polite"></span><span>Updated 7 Dec 2026</span></div><div id="list"></div><div id="tip" role="tooltip" hidden></div></section>
+</div>
+<dialog id="dialog"><div class="modalhead"><div class="label" id="kind"></div><button id="close" aria-label="Close details">×</button></div><article id="content"></article></dialog><dialog id="preview" aria-labelledby="preview-title"><div class="modalhead"><span class="label">SOURCE IMAGE</span><button id="preview-close" aria-label="Close image preview">×</button></div><h2 id="preview-title"></h2><div class="gallery-nav"><button id="previous-slide" aria-label="Previous preview image">Previous</button><strong id="slide-position" aria-live="polite"></strong><button id="next-slide" aria-label="Next preview image">Next</button></div><figure><img id="sample" alt=""><figcaption id="credit"></figcaption></figure><a id="image-source" target="_blank" rel="noopener noreferrer">View original source</a></dialog>
+</Base>

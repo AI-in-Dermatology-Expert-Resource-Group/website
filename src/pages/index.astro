@@ -1,43 +1,108 @@
 ---
 import Base from '../layouts/Base.astro';
-import ArticleList from '../components/ArticleList.astro';
-import { SITE, url } from '../site';
-import { getSorted, toListItem } from '../lib/sections';
-
-const learn = (await getSorted('learn')).slice(0, 3).map((e) => toListItem('learn', e));
-const apps = (await getSorted('applications')).slice(0, 3).map((e) => toListItem('applications', e));
+import Paths from '../components/Paths.astro';
 ---
-<Base>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Education resource</p>
-      <h1>Understand the AI that is coming to dermatology.</h1>
-      <p class="lede">{SITE.tagline} Written for dermatologists, trainees and anyone curious about how these tools work and how to judge them.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href={url('/learn/')}>Start with the basics</a>
-        <a class="btn" href={url('/applications/')}>See applications</a>
+<Base
+  page="home"
+  title="Dermatology & artificial intelligence"
+  description="Explore AI in dermatology through study maps, research papers, datasets, and collaboration."
+  styles={["/styles/home.css"]}
+  scripts={["/scripts/atlas.js", "/scripts/patches.js"]}
+>
+<section class="wrap opening" aria-labelledby="intro-title">
+  <div class="intro">
+    <p class="kicker">AAD Expert Resource Group</p>
+    <h1 id="intro-title"><span>Dermatology</span> <span><i>&amp;</i> artificial</span> <span>intelligence</span></h1>
+    <p class="lede">A community of dermatologists, trainees, and researchers exploring AI through education and collaborative research.</p>
+    <div class="actions">
+      <a class="primary" href="/learning/">Start learning <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>
+      <a class="text-link" href="/papers/">Browse papers <svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+    </div>
+  </div>
+  <figure class="atlas" aria-label="An illustrated atlas of skin" aria-roledescription="carousel">
+    <div class="plate">
+      <button class="art" aria-label="Magnify illustration" aria-describedby="lens-help" aria-pressed="false">
+        <img class="print current" src="/assets/surface.webp" alt="Engraved profile dissolving into a fine computational mesh" fetchpriority="high" width="1254" height="1254" draggable="false">
+        <img class="print" src="/assets/tissue.webp" alt="A section through skin layers" fetchpriority="low" aria-hidden="true" draggable="false">
+        <img class="print" src="/assets/cell.webp" alt="A pigment cell with branching extensions" fetchpriority="low" aria-hidden="true" draggable="false">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <span class="lens"><span></span></span>
+      </button>
+      <div class="ticks" aria-hidden="true"><svg viewBox="0 0 16 150" preserveAspectRatio="none"><path stroke="currentColor" stroke-width=".85" d="M16 0h-14M16 5h-5M16 10h-5M16 15h-5M16 20h-5M16 25h-14M16 30h-5M16 35h-5M16 40h-5M16 45h-5M16 50h-14M16 55h-5M16 60h-5M16 65h-5M16 70h-5M16 75h-14M16 80h-5M16 85h-5M16 90h-5M16 95h-5M16 100h-14M16 105h-5M16 110h-5M16 115h-5M16 120h-5M16 125h-14M16 130h-5M16 135h-5M16 140h-5M16 145h-5M16 150h-14"/></svg></div>
+      <button class="zoom" aria-label="Inspect illustration" title="Inspect illustration" aria-pressed="false"><svg aria-hidden="true" class="icon i-lens" viewBox="0 0 24 24"><path d="M16 16l5 5M6.5 10h7"/><circle cx="10" cy="10" r="7.5"/><path class="plus" d="M10 6.5v7"/></svg></button>
+      <span class="sr" id="lens-help">Select to magnify. Move the pointer or use the arrow keys to inspect details. Press Escape to close.</span>
+    </div>
+    <figcaption>
+      <div class="fig-info" aria-live="polite" aria-atomic="true"><span class="mono">Fig. 01</span><span class="fig-line"></span><span>The surface</span></div>
+      <div class="turn">
+        <button class="circle" aria-label="Previous illustration"><svg aria-hidden="true" class="icon i-back" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg></button>
+        <button class="circle" aria-label="Next illustration"><svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></button>
+      </div>
+    </figcaption>
+  </figure>
+  <a class="scroll-note mono" href="#education"><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24"><path d="M12 3V21M5 14l7 7 7-7"/></svg> Scroll to explore</a>
+</section>
+
+<section id="education" class="chapter wrap">
+  <div class="section-intro">
+    <p class="kicker">Education</p>
+    <h2>Where to <i>begin</i></h2>
+    <a href="/learning/" class="text-link">Learning hub <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>
+  </div>
+  <Paths />
+</section>
+<section class="lab" id="lab">
+  <div class="wrap lab-grid">
+    <div>
+      <p class="kicker">Interactive lesson</p>
+      <h2>From pixels<br> to <i>patches</i></h2>
+      <p>A vision transformer divides an image into small squares called patches. Each patch becomes a token that the model can relate to other parts of the image.</p>
+      <fieldset><legend>Patch size</legend>
+        <div class="modes">
+          <button aria-pressed="true" data-patch="32">32 px</button>
+          <button aria-pressed="false" data-patch="16">16 px</button>
+          <button aria-pressed="false" data-patch="14">14 px</button>
+        </div>
+      </fieldset>
+      <p class="output" aria-live="polite">A 224 × 224 image becomes <b>49 patch tokens</b>.</p>
+      <a href="/learning/vision-language/#vit" class="text-link">Study vision transformers <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="experiment">
+      <div class="patch-area">
+        <img src="/assets/cell.webp" width="1254" height="1254" loading="lazy" alt="Illustrated pigment cell divided into image patches">
+        <div class="patch-grid" role="group" aria-label="Select a patch. Use the arrow keys to move."></div>
+      </div>
+      <div class="sample">
+        <span class="mono" id="token">Patch 25 of 49</span>
+        <canvas class="slice" width="32" height="32" aria-hidden="true"></canvas>
+        <output class="mono">04 / 04</output>
+        <span>Choose a square to isolate it.</span>
       </div>
     </div>
-  </section>
-
-  <section class="wrap tracks">
-    <div class="track">
-      <h2>AI &amp; ML basics</h2>
-      <p>What machine learning is, how image models learn, and how to read the numbers in an AI paper.</p>
-      <ArticleList items={learn} numbered />
-      <a class="more" href={url('/learn/')}>All basics pages →</a>
+  </div>
+</section>
+<section class="chapter wrap research">
+  <div class="section-intro">
+    <p class="kicker">Research</p>
+    <h2>Reading <i>room</i></h2>
+    <a class="text-link" href="/papers/">All papers <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="reading-list"><a href="https://pubmed.ncbi.nlm.nih.gov/43088843/"><span class="ref"><span>PubMed</span><time>Nov 13, 2026</time></span><h3>LQ-HybridNet: A Parameter-Compact Classical Architecture with Quantum-Inspired Feature Transformations for Skin Lesion Classification</h3><svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a><a href="https://arxiv.org/abs/2611.03502"><span class="ref"><span>arXiv preprint</span><time>Nov 02, 2026</time></span><h3>Toward Artifact-Free Dermoscopy: Characterization of ISIC 2019 Image Defects for Deep Learning Applications</h3><svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a><a href="https://pubmed.ncbi.nlm.nih.gov/43028484/"><span class="ref"><span>PubMed</span><time>Nov 01, 2026</time></span><h3>Calibration-Aware Heterogeneous Multimodal Ensemble for Multi-Class Skin Lesion Diagnosis</h3><svg aria-hidden="true" class="icon ne" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></svg></a></div>
+  <a class="dataset-call" href="/datasets/">
+    <img src="/assets/tissue.webp" loading="lazy" width="140" height="140" alt="">
+    <div><h3>Dataset index</h3><p>Compare 25 dermatology datasets by image type, size, and research use.</p></div>
+    <span class="circle"><svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+<section class="community">
+  <div class="wrap pair">
+    <img src="/assets/community.webp" loading="lazy" width="1536" height="1024" alt="Three overlapping portraits in green ink">
+    <div>
+      <p class="kicker">Community</p>
+      <h2>Work <i>together</i></h2>
+      <p>Bring a clinical question to a hackathon or find a research opportunity with the group.</p>
+      <a class="primary" href="/get-involved/">Get involved <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>
     </div>
-    <div class="track">
-      <h2>Applications in dermatology</h2>
-      <p>Skin cancer detection, triage, dermatopathology, language models, and where each one stands.</p>
-      <ArticleList items={apps} />
-      <a class="more" href={url('/applications/')}>All application pages →</a>
-    </div>
-  </section>
-
-  <section class="wrap quick-links">
-    <a href={url('/resources/')}><strong>Resources</strong><span>Courses, key papers, datasets and reporting checklists.</span></a>
-    <a href={url('/glossary/')}><strong>Glossary</strong><span>Short definitions for the terms you will meet in AI papers.</span></a>
-    <a href={url('/about/')}><strong>About the group</strong><span>Who we are and how to contribute.</span></a>
-  </section>
+  </div>
+</section>
 </Base>

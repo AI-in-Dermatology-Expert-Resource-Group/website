@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  page="papers"
+  title="Papers"
+  description="Explore selected dermatology AI studies and their data sources."
+  styles={["/styles/library.css"]}
+  scripts={["/scripts/papers.js"]}
+>
+<div class="wrap library">
+  <div class="title-block compact">
+    <div><p class="kicker">Research library</p><h1>Papers</h1></div>
+    <p>Read the source, follow a dataset through published studies, or save papers for your next journal club.</p>
+  </div>
+  <section class="featured" id="articles" aria-labelledby="featured-title">
+      <h2 id="featured-title">Featured articles</h2>
+      <ul class="paper-list">
+      <li>
+        <div class="paper-meta"><span>arXiv preprint</span> <time datetime="2026-02-11">February 11, 2026</time></div>
+        <h3><a href="https://arxiv.org/abs/2602.10624">DermFM-Zero: A Vision-Language Foundation Model for Zero-shot Clinical Collaboration and Automated Concept Discovery in Dermatology</a></h3>
+        <p>Siyuan Yan, Xieji Li, Dan Mo, Philipp Tschandl, and colleagues</p>
+        <p>The authors evaluated DermFM-Zero on dermatology diagnosis and image–text retrieval without task-specific fine-tuning. They also used sparse autoencoders to identify learned clinical concepts and image artifacts.</p>
+        <p><a href="https://arxiv.org/pdf/2602.10624" aria-label="Read the DermFM-Zero article as a PDF">Read article (PDF)</a></p>
+      </li>
+      <li>
+        <div class="paper-meta"><span>arXiv preprint</span> <time datetime="2025-04-13">April 13, 2025</time></div>
+        <h3><a href="https://arxiv.org/abs/2503.14911v2">Derm1M: A Million-scale Vision-Language Dataset Aligned with Clinical Ontology Knowledge for Dermatology</a></h3>
+        <p>Siyuan Yan, Ming Hu, Yiwen Jiang, Xieji Li, Hao Fei, Philipp Tschandl, Harald Kittler, and Zongyuan Ge</p>
+        <p>The authors organized more than a million skin image–text pairs by condition and clinical concept, then used them to train the DermLIP models to connect photographs with clinical descriptions.</p>
+        <p><a href="https://arxiv.org/pdf/2503.14911v2" aria-label="Read the Derm1M article as a PDF">Read article (PDF)</a></p>
+      </li>
+    </ul>
+    </section>
+  <section id="research">
+    <div class="lib-head"><h2>Research index</h2><span id="paper-count" aria-live="polite"></span></div>
+    <div class="tools">
+      <label class="search"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24"><path d="M16 16l5 5"/><circle cx="10" cy="10" r="7.5"/></svg><input type="search" id="paper-q" placeholder="Search titles or datasets" aria-label="Search papers"></label>
+      <select id="source" aria-label="Publication source"><option value="">All sources</option><option>PubMed</option><option>arXiv preprint</option></select>
+      <button class="saved" aria-pressed="false"><svg aria-hidden="true" class="icon i-bookmark" viewBox="0 0 24 24"><path d="M6 3H18V21L12 17L6 21Z"/></svg> Saved <span id="save-count">0</span></button>
+    </div>
+    <div class="viewbar">
+      <div class="modes" id="paper-modes" role="group" aria-label="Paper view"><button data-mode="normal" aria-pressed="true">List</button><button data-mode="table" aria-pressed="false">Table</button></div>
+      <span id="save-state">Bookmarks are stored in this browser.</span>
+    </div>
+    <div id="empty-papers" hidden class="empty"><p></p><button class="text-link">Show all papers <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></button></div>
+    <ol class="paper-list" id="paper-list">
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-11-13">Nov 13, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/43088843/">LQ-HybridNet: A Parameter-Compact Classical Architecture with Quantum-Inspired Feature Transformations for Skin Lesion Classification</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">HAM10000</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 7 diagnoses</span><small>Evaluation</small></li>
+<li><span class="source-name">ISIC 2018</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 7 diagnoses</span><small>Task 3 evaluation</small></li></ul></li>
+<li><div class="paper-meta"><span>arXiv preprint</span> <time datetime="2026-11-02">Nov 02, 2026</time></div><h2><a href="https://arxiv.org/abs/2611.03502">Toward Artifact-Free Dermoscopy: Characterization of ISIC 2019 Image Defects for Deep Learning Applications</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">ISIC 2019</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Artifact masks</span><small>Artifact annotation</small></li></ul></li>
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-11-01">Nov 01, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/43028484/">Calibration-Aware Heterogeneous Multimodal Ensemble for Multi-Class Skin Lesion Diagnosis</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">ISIC 2019</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 8 diagnoses</span><small>Primary evaluation</small></li>
+<li><span class="source-name">PH²</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Melanoma vs. non-melanoma</span><small>External validation</small></li></ul></li>
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-10-23">Oct 23, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/43087977/">Explainable Multimodal Deep Learning for Skin Lesion Diagnosis Using Hybrid Adam-GWO</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">HAM10000</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Lesion diagnosis</span></li>
+<li><span class="source-name">SIIM-ISIC 2020</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Melanoma vs. non-melanoma</span></li></ul></li>
+<li><div class="paper-meta"><span>arXiv preprint</span> <time datetime="2026-10-22">Oct 22, 2026</time></div><h2><a href="https://arxiv.org/abs/2610.30901">When Annotation Patterns Are Learned: Skin-Tone Dependence in Dermatology Concepts</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">SkinCon</span> <span class="outcome-chip"><span class="modality">Clinical photo</span> <span aria-hidden="true">→</span> Clinical concept labels</span><small>Compared across skin tones</small></li></ul></li>
+<li><div class="paper-meta"><span>arXiv preprint</span> <time datetime="2026-10-20">Oct 20, 2026</time></div><h2><a href="https://arxiv.org/abs/2610.28129">GAMF-Net: Grouped Availability-Aware Multimodal Fusion for Smartphone Skin Lesion Classification</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">PAD-UFES-20</span> <span class="outcome-chip"><span class="modality">Clinical photo</span> <span aria-hidden="true">→</span> Lesion diagnosis</span><small>Patient-level splits</small></li></ul></li>
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-10-09">Oct 09, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/42853743/">Hierarchical Vision Transformer with Prototypes for Interpretable Medical Image Classification</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">Derm7pt</span> <span class="outcome-chip"><span class="modality">Paired clinical photo available</span> <span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Lesion diagnosis</span><small>Paired images; study used dermoscopy</small></li>
+<li><span class="source-name">LIDC-IDRI</span> <span class="outcome-chip"><span class="modality">CT scan</span> <span aria-hidden="true">→</span> Nodule malignancy rating</span><small>Lung nodules</small></li></ul></li>
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-10-08">Oct 08, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/42923195/">Multimodal classification of skin lesions based on lightweight gated low-rank hyper-fusion network</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">HAM10000</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Benign vs. malignant</span></li></ul></li>
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-09-30">Sep 30, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/42876752/">SkinNet-X: a task coupled feature interaction framework for joint skin lesion segmentation and classification</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">ISIC 2018</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Lesion mask</span><small>Segmentation</small></li>
+<li><span class="source-name">ISIC 2019</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 8 diagnoses</span><small>Classification</small></li>
+<li><span class="source-name">HAM10000</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 7 diagnoses</span><small>Classification</small></li></ul></li>
+<li><div class="paper-meta"><span>PubMed</span> <time datetime="2026-09-03">Sep 03, 2026</time></div><h2><a href="https://pubmed.ncbi.nlm.nih.gov/42756160/">Explainable ensemble transfer learning for skin lesion classification with multi-method explainability validation</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">ImageNet</span> <span class="outcome-chip"><span class="modality">General photo</span> <span aria-hidden="true">→</span> Object category</span><small>Pretraining</small></li>
+<li><span class="source-name">HAM10000</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 7 diagnoses</span><small>Separate training</small></li>
+<li><span class="source-name">ISIC 2019</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> 8 diagnoses</span><small>Separate training</small></li></ul></li>
+<li><div class="paper-meta"><span>arXiv preprint</span> <time datetime="2026-09-02">Sep 02, 2026</time></div><h2><a href="https://arxiv.org/abs/2609.02111">Disease Burden over Skin Tone: Decomposing the Dermatology-AI Generalization Gap</a></h2><ul class="paper-sources" aria-label="Datasets and outcomes"><li><span class="source-name">HAM10000</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Lesion diagnosis</span><small>Pooled baseline training</small></li>
+<li><span class="source-name">ISIC 2019</span> <span class="outcome-chip"><span class="modality">Dermoscopy</span> <span aria-hidden="true">→</span> Lesion diagnosis</span><small>Pooled baseline training</small></li>
+<li><span class="source-name">DDI</span> <span class="outcome-chip"><span class="modality">Clinical photo</span> <span aria-hidden="true">→</span> Benign vs. malignant</span><small>Evaluation</small></li>
+<li><span class="source-name">SCIN</span> <span class="outcome-chip"><span class="modality">Clinical photo</span> <span aria-hidden="true">→</span> Skin condition category</span><small>Evaluation</small></li></ul></li></ol>
+<div id="paper-table" class="papers-scroll" hidden tabindex="0" role="region" aria-label="Papers table">
+<table><caption class="sr-paper">Papers, sources, datasets and study outcomes</caption>
+<thead><tr><th scope="col">Paper</th><th scope="col">Source and date</th><th scope="col">Datasets and outcomes</th></tr></thead><tbody></tbody></table>
+</div>
+  </section>
+</div>
+</Base>
