@@ -4,6 +4,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "website",
   "compatibility_date": "2026-12-01",
+  // Branch previews serve the same static assets and need no additional bindings.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"

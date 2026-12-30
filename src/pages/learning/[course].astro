@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapSymbols from '../../components/MapSymbols.astro';
+
+export function getStaticPaths() {
+  return ['general-ai', 'vision-language'].map(course => ({ params: { course } }));
+}
+
+const { course } = Astro.params;
+const vision = course === 'vision-language';
+const title = vision ? 'Vision Language' : 'General AI';
+const scripts = [
+  '/learning/vendor/d3.min.js',
+  '/scripts/map.js',
+  ...(vision ? ['/learning/study-graph-data.js', '/learning/vision.js'] : ['/learning/general-ai/curriculum.js']),
+  '/learning/' + course + '/videos.js',
+  '/learning/topic-video.js',
+  '/scripts/course.js',
+];
+---
+<Base
+  page="course"
+  title={title}
+  description="Explore connected concepts through interactive study maps, short videos and worked examples."
+  styles={["/learning/study-graph.css", "/styles/learning.css", "/learning/topic-video.css"]}
+  scripts={scripts}
+>
+<div class="wrap course">
+  <nav class="course-nav" aria-label="Learning paths">
+    <a class="crumb" href="/learning/" aria-label="All learning paths"><svg aria-hidden="true" class="icon i-back" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></svg><span>All paths</span></a>
+    <div class="path-switch">
+      {vision ? <a data-path="general-ai" href="/learning/general-ai/">General AI</a> : <span aria-current="page">General AI</span>}
+      {vision ? <span aria-current="page">Vision Language</span> : <a data-path="vision-language" href="/learning/vision-language/">Vision Language</a>}
+    </div>
+  </nav>
+  <div class="course-top">
+    <h1>{title}</h1>
+    <div class="status">
+      <span id="progress" role="status"></span>
+      <progress value="0" aria-label="Learning progress"></progress>
+    </div>
+  </div>
+  <p class="guidance">Choose a topic for a video under 10 minutes. Follow a line to see how two concepts connect.</p>
+  <MapSymbols />
+  <div class="study-workspace">
+    <a class="skip" href="#lesson">Skip map and read lesson</a>
+    <div id="study-graph" aria-label={title + " constellation"}></div>
+    <aside id="lesson" tabindex="-1" aria-label="Lesson" aria-live="polite"></aside>
+  </div>
+  <div class="course-bottom"><a class="text-link" href="/#lab">Try the patch demonstration <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a></div>
+</div>
+</Base>

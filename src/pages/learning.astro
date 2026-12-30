@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import TourIcons from '../components/TourIcons.astro';
+import Paths from '../components/Paths.astro';
+---
+<Base
+  page="learning"
+  title="Learning"
+  description="Two interactive study maps for dermatology learners."
+  styles={["/styles/library.css", "/styles/learning.css"]}
+  scripts={["/learning/tour.js"]}
+>
+<div class="wrap library">
+  <div class="title-block">
+    <div>
+      <p class="kicker">Education</p>
+      <h1>Learning <i>paths</i></h1>
+      <p>Each concept builds on the last. Follow a guided sequence or trace your own path through the study maps.</p>
+      <button class="text-link" id="replay-tour">Take the tour <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="orbit" aria-hidden="true"><img src="/assets/orbit.svg" width="228" height="204" alt="" loading="lazy"></div>
+  </div>
+  <Paths />
+  <nav class="more-learning" aria-label="More ways to learn">
+    <a href="/learn/">AI &amp; ML basics</a>
+    <a href="/applications/">Clinical applications</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/resources/">Resources</a>
+  </nav>
+  <a class="to-lab text-link" href="/#lab">Try the interactive lesson on image patches <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></svg></a>
+</div>
+<TourIcons />
+<dialog id="learning-tour" aria-labelledby="tour-title" aria-describedby="tour-copy">
+    <div class="tour-scene" aria-hidden="true"></div>
+    <div class="tour-body">
+    <small id="tour-step">1 of 2</small>
+    <h2 id="tour-title">How ideas build</h2>
+    <p id="tour-copy">Think of simple concepts as atoms. They combine into molecules, like AI models. Each level builds on the last until you reach a real task.</p>
+    <div class="tour-actions"><button id="tour-skip" type="button">Skip tour</button><button id="tour-next" type="button" autofocus>Next</button></div>
+    </div>
+  </dialog>
+</Base>

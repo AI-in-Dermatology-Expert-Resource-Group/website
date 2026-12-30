@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, url } from '../site';
+import { SITE } from '../site';
 ---
 <Base title="About" description={`About the ${SITE.name}.`}>
   <section class="wrap page-head">
@@ -22,15 +22,11 @@ import { SITE, url } from '../site';
       Reviewed pages list who reviewed them and when they were last updated.
     </p>
 
-    <h2>Members</h2>
-    <p class="muted">Member list coming soon.</p>
-
     <h2>Contribute</h2>
     <p>
-      Group members can suggest or edit pages through the <a href={url('/admin/')}>content editor</a>
-      (it needs a GitHub account with access to the group's repository).
+      Group members can propose updates through the
+      <a href="https://github.com/AI-in-Dermatology-Expert-Resource-Group/website/blob/main/CONTRIBUTING.md">contribution guide on GitHub</a>.
     </p>
-    {SITE.contactEmail && <p>Contact us at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>}
 
     <h2>Disclaimer</h2>
     <p>

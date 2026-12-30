@@ -3,3 +3,11 @@ dist/
 .astro/
 .env
 .DS_Store
+.env.*
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db

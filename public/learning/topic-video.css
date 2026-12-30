@@ -1,0 +1,74 @@
+:is(#lesson, #study-detail) a.topic-video {
+  display:grid;
+  grid-template-columns:36px minmax(0, 1fr) 16px;
+  align-items:center;
+  gap:12px;
+  margin:20px 0 16px;
+  padding:16px 0;
+  border-block:1px solid var(--line);
+  color:#175b53;
+  line-height:1.35;
+  text-decoration:none;
+}
+.topic-video .video-title {display:block;font-size:16px;font-weight:600}
+.topic-video .video-credit {display:block;color:#585952;margin-top:4px;font-size:14px}
+.topic-video time {font-variant-numeric:tabular-nums;white-space:nowrap}
+.topic-video .video-play {width:36px;height:36px}
+.topic-video .video-out {width:16px;height:16px}
+.topic-video:is(:hover,:focus-visible) .video-title {text-decoration:underline;text-underline-offset:3px}
+.topic-video:is(:hover,:focus-visible) .video-play circle {fill:#175b53}
+.topic-video:is(:hover,:focus-visible) .video-play path {fill:#fff}
+@media (prefers-reduced-motion:no-preference) {
+  .topic-video .video-play :is(circle,path) {transition:fill .2s ease}
+  .topic-video .video-out {transition:transform .2s ease}
+  .topic-video:hover .video-out {transform:translate(2px,-2px)}
+}
+:is(#lesson, #study-detail) a.topic-video:not([target]) {grid-template-columns:36px minmax(0,1fr)}
+dialog.lesson-player {
+  width:min(900px,96vw);
+  max-width:none;
+  max-height:94dvh;
+  padding:0;
+  margin:auto;
+  background:#faf8f2;
+  color:#22231e;
+  overscroll-behavior:contain;
+}
+.lesson-player header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px clamp(16px,3vw,32px);
+  border-bottom:1px solid var(--line);
+}
+.lesson-player h2 {font:600 clamp(17px,2.1vw,23px)/1.2 DM,sans-serif;letter-spacing:-.02em}
+.lesson-player button {min-height:44px;padding:0 4px;font-weight:600;color:#175b53}
+.lesson-player video:not([hidden]) {
+  display:block;
+  margin:auto;
+  width:100%;
+  aspect-ratio:4 / 3;
+  max-height:calc(94dvh - 150px);
+  background:#faf8f2;
+}
+.lesson-player [role="status"],.lesson-player details {padding:0 clamp(16px,3vw,32px);border-top:1px solid var(--line)}
+.lesson-player [role="status"] {padding-block:16px}
+.lesson-player summary {padding:14px 0;font-weight:600;color:#175b53}
+.lesson-player :is(summary,button):hover {text-decoration:underline;text-underline-offset:3px}
+.lesson-player details p {max-width:64ch;margin:0 auto 12px}
+.lesson-player small {display:block;text-align:center;padding:4px 0 24px;color:#585952}
+@media(max-height:480px) {
+  .lesson-player header {padding-block:2px}
+  .lesson-player video:not([hidden]) {
+    height:calc(94dvh - 52px);
+    max-height:none;
+    max-width:calc((94dvh - 115px) * 4 / 3);
+    object-fit:contain;
+    object-position:top;
+  }
+}
+/* Keep native player controls below the burned-in captions on narrow screens. */
+@media(max-width:760px) and (orientation:portrait) {
+  .lesson-player video:not([hidden]) {height:calc(72vw + 72px);object-fit:contain;object-position:top}
+}
